@@ -197,8 +197,25 @@ export default function DashboardPage() {
                   className="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white"
                 >
                   <option value="Semua Himpunan">Semua Himpunan</option>
-                  <option value="Informatika">Informatika</option>
-                  <option value="Sistem Informasi">Sistem Informasi</option>
+                  {[
+                    'Informatika',
+                    'Sistem Informasi',
+                    'Teknologi Informasi',
+                    'Akuntansi',
+                    'Manajemen',
+                    'Manajemen Retail',
+                    'Arsitektur',
+                    'Teknik Sipil',
+                    'Perencanaan Wilayah dan Kota',
+                    'Desain Komunikasi Visual',
+                    'Desain Interior',
+                    'Pariwisata',
+                    'Seni Kuliner',
+                  ].map((himpunan) => (
+                    <option key={himpunan} value={himpunan}>
+                      {himpunan}
+                    </option>
+                  ))}
                 </select>
               </div>
             )}

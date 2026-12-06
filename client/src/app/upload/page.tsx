@@ -9,7 +9,7 @@ export default function UploadProposalPage() {
     const [organization, setOrganization] = useState('Informatika');
     const [currentUserEmail, setCurrentUserEmail] = useState('it@actaflow.com');
     const [date, setDate] = useState('');
-    const [room, setRoom] = useState('Ruangan 1');
+    const [room, setRoom] = useState('Auditorium 1');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const router = useRouter();
@@ -118,8 +118,8 @@ export default function UploadProposalPage() {
                                 onChange={(e) => setRoom(e.target.value)}
                                 className="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white"
                             >
-                                <option value="Ruangan 1">Ruangan 1</option>
-                                <option value="Ruangan 2">Ruangan 2</option>
+                                <option value="Auditorium 1">Auditorium 1</option>
+                                <option value="Auditorium 2">Auditorium 2</option>
                                 <option value="Lainnya">Lainnya</option>
                             </select>
                         </div>

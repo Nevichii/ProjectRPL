@@ -8,7 +8,7 @@ export default function DashboardPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('Semua Status');
   const [roomFilter, setRoomFilter] = useState('Semua Ruangan');
-  const [divisiFilter, setDivisiFilter] = useState('Semua Divisi');
+  const [divisiFilter, setDivisiFilter] = useState('Semua Himpunan');
   const [user, setUser] = useState<{ email: string; role: string } | null>(null);
 
   const loadProposals = (currentUserRole: string, currentUserEmail: string) => {
@@ -83,11 +83,13 @@ export default function DashboardPage() {
     window.location.reload();
   };
 
+  const isKemahasiswaan = user?.role === 'Kemahasiswaan';
+
   const filteredProposals = proposals.filter((p: any) => {
-    const matchesSearch = p.title.toLowerCase().includes(search.toLowerCase()) || p.organization.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = p.title.toLowerCase().includes(search.toLowerCase());
     const matchesStatus = statusFilter === 'Semua Status' || p.status === statusFilter;
     const matchesRoom = roomFilter === 'Semua Ruangan' || p.room === roomFilter;
-    const matchesDivisi = divisiFilter === 'Semua Divisi' || p.organization === divisiFilter;
+    const matchesDivisi = !isKemahasiswaan || divisiFilter === 'Semua Himpunan' || p.organization === divisiFilter;
     return matchesSearch && matchesStatus && matchesRoom && matchesDivisi;
   });
 
@@ -139,7 +141,7 @@ export default function DashboardPage() {
                 setSearch('');
                 setStatusFilter('Semua Status');
                 setRoomFilter('Semua Ruangan');
-                setDivisiFilter('Semua Divisi');
+                setDivisiFilter('Semua Himpunan');
               }}
               className="text-xs text-blue-600 hover:underline font-medium"
             >
@@ -147,9 +149,9 @@ export default function DashboardPage() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className={`grid grid-cols-1 ${isKemahasiswaan ? 'md:grid-cols-4' : 'md:grid-cols-3'} gap-4`}>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Cari Title/Divisi</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Cari Title</label>
               <input
                 type="text"
                 value={search}
@@ -181,23 +183,25 @@ export default function DashboardPage() {
                 className="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white"
               >
                 <option value="Semua Ruangan">Semua Ruangan</option>
-                <option value="Ruangan 1">Ruangan 1</option>
-                <option value="Ruangan 2">Ruangan 2</option>
+                <option value="Auditorium 1">Auditorium 1</option>
+                <option value="Auditorium 2">Auditorium 2</option>
                 <option value="Lainnya">Lainnya</option>
               </select>
             </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Divisi / Organisasi</label>
-              <select
-                value={divisiFilter}
-                onChange={(e) => setDivisiFilter(e.target.value)}
-                className="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white"
-              >
-                <option value="Semua Divisi">Semua Divisi</option>
-                <option value="Informatika">Informatika</option>
-                <option value="Sistem Informasi">Sistem Informasi</option>
-              </select>
-            </div>
+            {isKemahasiswaan && (
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Himpunan</label>
+                <select
+                  value={divisiFilter}
+                  onChange={(e) => setDivisiFilter(e.target.value)}
+                  className="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white"
+                >
+                  <option value="Semua Himpunan">Semua Himpunan</option>
+                  <option value="Informatika">Informatika</option>
+                  <option value="Sistem Informasi">Sistem Informasi</option>
+                </select>
+              </div>
+            )}
           </div>
 
           <div className="overflow-x-auto">
@@ -206,7 +210,7 @@ export default function DashboardPage() {
                 <tr className="border-b text-xs font-semibold text-slate-500">
                   <th className="py-3 px-4">ID</th>
                   <th className="py-3 px-4">Judul Proposal</th>
-                  <th className="py-3 px-4">Divisi</th>
+                  <th className="py-3 px-4">Himpunan</th>
                   <th className="py-3 px-4">Tanggal Acara</th>
                   <th className="py-3 px-4">Lokasi</th>
                   <th className="py-3 px-4">File Dokumen</th>

@@ -7,11 +7,14 @@ export interface Proposal {
   status: string;
 }
 
-export function filterBySearch(proposals: Proposal[], keyword: string): Proposal[] {
+export function filterBySearch(proposals: Proposal[], keyword: string, role?: string): Proposal[] {
   if (!keyword) return proposals;
   const lower = keyword.toLowerCase();
+  const canSearchOrganization = role === 'Kemahasiswaan';
   return proposals.filter(
-    (p) => p.title.toLowerCase().includes(lower) || p.organization.toLowerCase().includes(lower)
+    (p) =>
+      p.title.toLowerCase().includes(lower) ||
+      (canSearchOrganization && p.organization.toLowerCase().includes(lower))
   );
 }
 
@@ -25,7 +28,8 @@ export function filterByRoom(proposals: Proposal[], room: string): Proposal[] {
   return proposals.filter((p) => p.room === room);
 }
 
-export function filterByOrganization(proposals: Proposal[], org: string): Proposal[] {
+export function filterByOrganization(proposals: Proposal[], org: string, role?: string): Proposal[] {
+  if (role !== 'Kemahasiswaan') return proposals;
   if (!org || org === 'ALL') return proposals;
   return proposals.filter((p) => p.organization === org);
 }
